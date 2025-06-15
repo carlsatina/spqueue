@@ -16,14 +16,14 @@
                 </div>
                 <div class="col-md-3"></div>
             </div>
-            <div class="row mt-4">
+            <!-- <div class="row mt-4">
                 <div class="col-md-3"></div>
                 <div class="col-md-6 d-flex flex-column align-items-start">
                     <span class="text-label">Contact Number</span>
                     <input type="text" class="form-control shadow-sm" placeholder="Enter Contact Number" v-model="userInfo.contact_number" required/>
                 </div>
                 <div class="col-md-3"></div>
-            </div>
+            </div> -->
             <div class="row mt-4">
                 <div class="col-md-3"></div>
                 <div class="col-md-6 d-flex flex-column align-items-start">
