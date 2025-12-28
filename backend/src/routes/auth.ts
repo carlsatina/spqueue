@@ -1,15 +1,7 @@
 import { RequestHandler, Router }from 'express'
-import { Prisma, PrismaClient } from '@prisma/client'
-import bcrypt from 'bcrypt'
+import { PrismaClient } from '@prisma/client'
 import * as dotenv from 'dotenv'
-import { ExtendedRequest } from '../../extendedRequest'
-import {
-    googleLogin,
-    fbLogin,
-    login,
-    register,
-    getProfile
-} from '../controller/authController'
+import { login, register, getProfile } from '../controller/authController'
 
 dotenv.config()
 
@@ -18,12 +10,6 @@ const makeRouter = (
     authenticateUser: RequestHandler
 ): Router => {
     const router = Router()
-
-    // Google Login
-    router.post('/googleLogin', googleLogin)
-    
-    // FB Login
-    router.post('/fbLogin', fbLogin)
 
     // Login
     router.post('/login', login)

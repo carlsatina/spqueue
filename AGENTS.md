@@ -29,5 +29,5 @@ Run commands from the relevant directory after `npm install`.
 - Env files: `backend/.env`, `backend/prisma/.env`, `frontend/.env`.
 - Backend vars: `PORT`, `ACCESS_TOKEN_SECRET`, `API_DOC_URL` (base for Swagger server URLs).
 - Prisma: `DATABASE_URL` (Postgres connection string).
-- Frontend vars: `VUE_APP_BACKEND_API`, `VUE_APP_FACEBOOK_ID`, `VUE_APP_FACEBOOK_SECRET`, `VUE_APP_GOOGLE_CLIENT_ID`, `VUE_APP_GOOGLE_CLIENT_ID_ANDROID`, `VUE_APP_GOOGE_CLIENT_SECRET`.
+- Frontend vars: `VUE_APP_BACKEND_API`.
 - Only `VUE_APP_*` is exposed to the client at build time; keep secrets in backend envs and treat any DB credentials in `frontend/.env` as local-only.

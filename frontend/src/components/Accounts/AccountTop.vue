@@ -36,12 +36,10 @@
 </template>
 
 <script>
-import { ref, provide } from 'vue'
+import { provide } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import store from '@/store'
 import getProfile from '@/composables/getProfile'
-import { googleLogout } from 'vue3-google-login'
-import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 import { Device } from '@capacitor/device'
 
 export default {
@@ -63,14 +61,6 @@ export default {
         provide('store', store)
         const logout = async () => {
             store.methods.logoutUser()
-            FB.logout(function(reponse) {
-                console.log("FB Logout")
-            })
-            googleLogout()
-            const device = await Device.getInfo()
-            if (device.platform === 'android') {
-                GoogleAuth.signOut()
-            }
             router.push('/')
         }
 

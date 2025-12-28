@@ -21,7 +21,6 @@ import { ref, provide } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import store from '@/store'
 import getProfile from '@/composables/getProfile'
-import { googleLogout } from 'vue3-google-login'
 
 export default {
     name: "TopNav",
@@ -44,10 +43,6 @@ export default {
         provide('store', store)
         const logout = () => {
             store.methods.logoutUser()
-            FB.logout(function(reponse) {
-                console.log("FB Logout")
-            })
-            googleLogout()
             router.push('/login')
         }
         return {
