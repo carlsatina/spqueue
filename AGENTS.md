@@ -9,7 +9,7 @@
 ## Build, Test, and Development Commands
 Run commands from the relevant directory after `npm install`.
 - Backend: `npm run dev` (tsx watch on `index.ts`), `npm run prod` (watch `tsc` + restart `dist/index.js` via tsx), `npm run build` (Prisma generate + `tsc`), `npm start` (run compiled server).
-- Frontend: `npm run serve` (Vue dev server), `npm run build` (production build), `npm run server:json` (`json-server` from `frontend/db.json` on `:5000`).
+- Frontend: `npm run dev` (Vite dev server), `npm run build` (production build), `npm run preview` (preview build), `npm run server:json` (`json-server` from `frontend/db.json` on `:5000`).
 
 ## Coding Style & Naming Conventions
 - 4-space indentation is common; match the file you edit.
@@ -29,5 +29,5 @@ Run commands from the relevant directory after `npm install`.
 - Env files: `backend/.env`, `backend/prisma/.env`, `frontend/.env`.
 - Backend vars: `PORT`, `ACCESS_TOKEN_SECRET`, `API_DOC_URL` (base for Swagger server URLs).
 - Prisma: `DATABASE_URL` (Postgres connection string).
-- Frontend vars: `VUE_APP_BACKEND_API`.
+- Frontend vars: `VITE_BACKEND_API`.
 - Only `VUE_APP_*` is exposed to the client at build time; keep secrets in backend envs and treat any DB credentials in `frontend/.env` as local-only.

@@ -39,7 +39,7 @@ export default {
     setup() {
         const route = useRoute()
         const router = useRouter()
-        const baseUrl = process.env.VUE_APP_BACKEND_API + '/logo/'
+        const baseUrl = import.meta.env.VITE_BACKEND_API + '/logo/'
 
         const displayServiceDetails = (id) => {
             setTimeout(() => {

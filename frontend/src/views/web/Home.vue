@@ -56,7 +56,7 @@ import { useRouter } from 'vue-router'
 import Modal from '@/components/Modal.vue'
 import Loading from '@/components/Loading.vue'
 import store from '@/store'
-import Datepicker from 'vuejs3-datepicker'
+import Datepicker from '@vuepic/vue-datepicker'
 
 export default {
     name: "HomeWeb",
