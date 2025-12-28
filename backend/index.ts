@@ -6,7 +6,7 @@ import cors from 'cors'
 import jwt from 'jsonwebtoken'
 import { uploadLogo } from './src/middlewares/uploadLogo';
 
-import swaggerJSDoc from 'swagger-jsdoc'
+import openapiCommentParser from 'openapi-comment-parser'
 import swaggerUi from 'swagger-ui-express'
 
 
@@ -46,27 +46,20 @@ function authenticateUser (req:any, res:any , next: any) {
 //app.use('/api/v1/services', servicesRouter(dbClient, authenticateUser, uploadLogo))
 app.use('/api/v1/auth', authRouter(dbClient, authenticateUser))
 
-const options = {
-    definition: {
-        openapi: "3.0.0",
-        info: {
-            title: "REST api for Health Records Documentation",
-            version: "1.0.0"
-        },
-        schemes: ["http", "https"],
-        servers: [
-            {
-                url: `${process.env.API_DOC_URL}:${port}`
-            }
-        ]
-    },
-    apis: ["./apis/*.ts"]
-}
-const spacs = swaggerJSDoc(options)
+const specs = openapiCommentParser({
+    cwd: process.cwd(),
+    include: ['apis/openapi.yaml'],
+    verbose: false
+})
+specs.servers = [
+    {
+        url: `${process.env.API_DOC_URL}:${port}`
+    }
+]
 app.use(
     "/api-docs",
     swaggerUi.serve,
-    swaggerUi.setup(spacs)
+    swaggerUi.setup(specs)
 )
 app.listen(port, () => {
   console.log(`⚡️[server]: Server is running at http://localhost:${port}`);
